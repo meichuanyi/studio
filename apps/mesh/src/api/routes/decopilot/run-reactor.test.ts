@@ -28,6 +28,7 @@ function makeDeps(): RunReactorDeps {
       addInflightAsyncJob: mock(() => Promise.resolve()),
       findInflightAsyncJob: mock(() => Promise.resolve(null)),
       removeInflightAsyncJob: mock(() => Promise.resolve()),
+      findLastUsedByVirtualMcpIds: mock(() => Promise.resolve(new Map())),
     },
     streamBuffer: { purge: mock(() => {}) } as unknown as StreamBuffer,
     sseHub: { emit: mock(() => {}) },
