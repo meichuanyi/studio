@@ -17,7 +17,13 @@ import {
   TooltipTrigger,
 } from "@deco/ui/components/tooltip.tsx";
 import { Button } from "@deco/ui/components/button.tsx";
-import { ArrowLeft, Inbox01, Settings02, ZapSquare } from "@untitledui/icons";
+import {
+  ArrowLeft,
+  Inbox01,
+  LinkExternal01,
+  Settings02,
+  ZapSquare,
+} from "@untitledui/icons";
 import { useState, type ReactNode } from "react";
 import { useProjectContext } from "@decocms/mesh-sdk";
 import { useNavigate } from "@tanstack/react-router";
@@ -226,6 +232,50 @@ function ConnectionsIconButton() {
   );
 }
 
+function ConnectStudioFullButton() {
+  const navigate = useNavigate();
+  const { org } = useProjectContext();
+  return (
+    <SidebarMenuButton
+      tooltip="Connect Studio"
+      onClick={() => {
+        track("connect_studio_opened", { source: "sidebar_footer" });
+        navigate({
+          to: "/$org/settings/connect",
+          params: { org: org.slug },
+        });
+      }}
+    >
+      <LinkExternal01 />
+      <span>Connect Studio</span>
+    </SidebarMenuButton>
+  );
+}
+
+function ConnectStudioIconButton() {
+  const navigate = useNavigate();
+  const { org } = useProjectContext();
+  return (
+    <Tooltip delayDuration={300}>
+      <TooltipTrigger asChild>
+        <ToolbarIconButton
+          aria-label="Connect Studio"
+          onClick={() => {
+            track("connect_studio_opened", { source: "sidebar_footer" });
+            navigate({
+              to: "/$org/settings/connect",
+              params: { org: org.slug },
+            });
+          }}
+        >
+          <LinkExternal01 className="size-4" />
+        </ToolbarIconButton>
+      </TooltipTrigger>
+      <TooltipContent side="top">Connect Studio</TooltipContent>
+    </Tooltip>
+  );
+}
+
 function SettingsFullButton() {
   const navigate = useNavigate();
   const { org } = useProjectContext();
@@ -281,6 +331,9 @@ export function SidebarInboxFooter() {
             <ConnectionsFullButton />
           </SidebarMenuItem>
           <SidebarMenuItem>
+            <ConnectStudioFullButton />
+          </SidebarMenuItem>
+          <SidebarMenuItem>
             <InboxFullButton />
           </SidebarMenuItem>
           <SidebarMenuItem>
@@ -306,6 +359,7 @@ export function SidebarInboxFooter() {
         </div>
         <SettingsIconButton />
         <InboxIconButton />
+        <ConnectStudioIconButton />
         <ConnectionsIconButton />
         <SidebarTopActionsInline />
       </div>

@@ -345,6 +345,14 @@ const settingsGeneralRoute = createRoute({
   ),
 });
 
+const settingsConnectRoute = createRoute({
+  getParentRoute: () => settingsLayout,
+  path: "/connect",
+  component: lazyRouteComponent(
+    () => import("./routes/orgs/settings/connect.tsx"),
+  ),
+});
+
 const settingsFeaturesRoute = createRoute({
   getParentRoute: () => settingsLayout,
   path: "/features",
@@ -564,6 +572,7 @@ const settingsWithChildren = settingsLayout.addChildren([
   settingsAutomationsRoute,
   monitoringRoute,
   settingsGeneralRoute,
+  settingsConnectRoute,
   settingsFeaturesRoute,
   settingsBrandContextRoute,
   settingsAiProvidersRoute,

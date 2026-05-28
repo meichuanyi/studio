@@ -47,6 +47,7 @@ import {
   Zap,
   Key01,
   HardDrive,
+  LinkExternal01,
 } from "@untitledui/icons";
 import { useProjectContext } from "@decocms/mesh-sdk";
 import { useIsMobile } from "@deco/ui/hooks/use-mobile.ts";
@@ -91,6 +92,12 @@ function useSettingsSidebarGroups(): SettingsNavGroup[] {
           label: "General",
           icon: <Building02 size={14} />,
           to: "/$org/settings/general",
+        },
+        {
+          key: "connect",
+          label: "Connect to clients",
+          icon: <LinkExternal01 size={14} />,
+          to: "/$org/settings/connect",
         },
         {
           key: "brand-context",
